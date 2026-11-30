@@ -7,5 +7,8 @@ def login(request):
 def person(request):
     return render(request, 'person.html')
 
+def staat(request):
+    return render(request, 'staat.html')
+
 def logout(request):
     return render(request, 'accounts/logout.html')

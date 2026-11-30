@@ -7,6 +7,8 @@ urlpatterns = [
 
     path("person/", views.person, name="person"),
 
+    path("staat/", views.staat, name="staat"),
+
     path("logout/", views.logout, name="logout"),
 
 
