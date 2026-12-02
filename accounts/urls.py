@@ -7,7 +7,11 @@ urlpatterns = [
 
     path("person/", views.person, name="person"),
 
+    path("unternehmen/", views.unternehmen, name="unternehmen"),
+
     path("staat/", views.staat, name="staat"),
+
+    path("verwaltung/", views.verwaltung, name="verwaltung"),
 
     path("logout/", views.logout, name="logout"),
 
