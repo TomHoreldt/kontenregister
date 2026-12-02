@@ -109,7 +109,7 @@ def receive_data(request):
         with open(transaktionen, "w", encoding="utf-8") as file:
             json.dump(transaktionen1, file, indent=4, ensure_ascii=False)
 
-        return response({
+        return Response({
             "success": True,
             "status": "Transaktion erfolgreich"
         })
