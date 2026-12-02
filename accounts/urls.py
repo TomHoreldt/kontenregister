@@ -15,5 +15,6 @@ urlpatterns = [
 
     path("logout/", views.logout, name="logout"),
 
+    path('receive/', views.receive_data, name='receive-data'),
 
 ]
