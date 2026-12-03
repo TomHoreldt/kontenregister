@@ -1,12 +1,11 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>
-      Business | Account Register
-    </title>
+    <title>Business | Account Register</title>
     <link rel="stylesheet" href="{% static 'css/unternehmen.css' %}">
   </head>
   <body>
@@ -25,17 +24,19 @@
       <section class="willkommen" id="uebersicht">
         <div class="willkommen-text">
           <p class="kleine-ueberschrift">Business · Home</p>
-          <h1>Musterfirma GmbH</h1>
-          <p class="einleitungstext">Business account, payroll, and account statements.</p>
+          <h1>Business Finance</h1>
+          <p class="einleitungstext">Business account, transfers, payroll, and account statements.</p>
         </div>
         <div class="kontostand-bereich">
           <p class="kontostand-titel">Business account balance</p>
-          <div class="kontostand-betrag">
-            37.640,50 €
+          <div class="kontostand-betrag">—</div>
+          <div class="kontostand-zusatz">
+            <span><b>—</b> · Account ID</span>
+            <span><b>—</b> · Account status</span>
           </div>
-          <div class="kontostand-zusatz"><span><b>K-0002</b> · Account ID</span><span><b>ACTIVE</b> · Account status</span></div>
         </div>
       </section>
+
       <section class="inhaltsabschnitt" id="konto">
         <div class="abschnitt-seite">
           <span class="abschnitt-nummer">01 / Business</span>
@@ -44,15 +45,16 @@
         </div>
         <div class="abschnitt-inhalt">
           <dl class="angabenliste">
-            <div class="einzelangabe"><dt>Account ID</dt><dd>K-0002</dd></div>
-            <div class="einzelangabe"><dt>Business ID</dt><dd>U-1001</dd></div>
-            <div class="einzelangabe"><dt>Account type</dt><dd>Business</dd></div>
-            <div class="einzelangabe"><dt>Currency</dt><dd>EUR</dd></div>
-            <div class="einzelangabe"><dt>Status</dt><dd>Active</dd></div>
-            <div class="einzelangabe"><dt>Number of accounts</dt><dd>1</dd></div>
+            <div class="einzelangabe"><dt>Account ID</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Business ID</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Account type</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Currency</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Status</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Number of accounts</dt><dd>—</dd></div>
           </dl>
         </div>
       </section>
+
       <section class="inhaltsabschnitt" id="ueberweisung">
         <div class="abschnitt-seite">
           <span class="abschnitt-nummer">02 / Business</span>
@@ -64,54 +66,53 @@
             <div class="formular-raster">
               <div class="eingabefeld">
                 <label for="unternehmen-feld-1">Recipient ID</label>
-                <input id="unternehmen-feld-1" placeholder="e.g. U-2050 or P-0815" type="text">
+                <input id="unternehmen-feld-1" type="text">
               </div>
               <div class="eingabefeld">
                 <label for="unternehmen-feld-2">Amount (€)</label>
-                <input id="unternehmen-feld-2" placeholder="e.g. 1250.00" type="number">
+                <input id="unternehmen-feld-2" type="number">
               </div>
               <div class="eingabefeld ganze-breite">
                 <label for="unternehmen-feld-3">Description</label>
-                <input id="unternehmen-feld-3" placeholder="e.g. Invoice 2026-110" type="text">
+                <input id="unternehmen-feld-3" type="text">
               </div>
             </div>
             <div class="aktionen">
-              <button class="schaltflaeche" disabled type="button">Submit (coming soon)</button>
-              <span class="klein">Not connected to the backend yet.</span>
+              <button class="schaltflaeche" disabled type="button">Submit</button>
             </div>
           </form>
         </div>
       </section>
+
       <section class="inhaltsabschnitt" id="gehalt">
         <div class="abschnitt-seite">
           <span class="abschnitt-nummer">03 / Business</span>
           <h2>Payroll</h2>
-          <p>Enter the gross salary; tax will be calculated automatically later.</p>
+          <p>Pay company employees.</p>
         </div>
         <div class="abschnitt-inhalt">
           <form>
             <div class="formular-raster">
               <div class="eingabefeld">
                 <label for="unternehmen-feld-4">Employee personal ID</label>
-                <input id="unternehmen-feld-4" placeholder="e.g. P-0815" type="text">
+                <input id="unternehmen-feld-4" type="text">
               </div>
               <div class="eingabefeld">
                 <label for="unternehmen-feld-5">Gross salary (€)</label>
-                <input id="unternehmen-feld-5" placeholder="e.g. 3000.00" type="number">
+                <input id="unternehmen-feld-5" type="number">
               </div>
               <div class="eingabefeld ganze-breite">
                 <label for="unternehmen-feld-6">Description</label>
-                <input id="unternehmen-feld-6" placeholder="e.g. November salary" type="text">
+                <input id="unternehmen-feld-6" type="text">
               </div>
             </div>
             <div class="aktionen">
-              <button class="schaltflaeche" disabled type="button">Submit (coming soon)</button>
-              <span class="klein">Not connected to the backend yet.</span>
+              <button class="schaltflaeche" disabled type="button">Submit</button>
             </div>
           </form>
-          <p class="hinweis">Example: With a gross salary of €3,000 and a model tax rate of 20%, €2,400 in net pay and €600 in tax would be recorded.</p>
         </div>
       </section>
+
       <section class="inhaltsabschnitt" id="kontoauszug">
         <div class="abschnitt-seite">
           <span class="abschnitt-nummer">04 / Business</span>
@@ -120,31 +121,28 @@
         </div>
         <div class="abschnitt-inhalt">
           <div class="tabellen-werkzeuge">
-            <span class="klein">The last ten transactions · Sample data</span>
-            <a class="schaltflaeche zweitrangig" download="Kontoauszug_Unternehmen.xlsx" href="Kontoauszug_Unternehmen.xlsx">Download Excel file</a>
+            <span class="klein">Transaction history</span>
+            <button class="schaltflaeche zweitrangig" disabled type="button">Download Excel file</button>
           </div>
           <div class="tabelle-bereich">
             <table>
               <thead>
-                <tr><th>Date</th><th>Type</th><th>Description</th><th>Counterparty account</th><th class="zahl">Amount</th></tr>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Counterparty account</th>
+                  <th class="zahl">Amount</th>
+                </tr>
               </thead>
               <tbody>
-                <tr><td>10.11.2026</td><td>Incoming payment</td><td>Customer invoice R-301</td><td>U-2704</td><td class="zahl eingang">+ 8.250,00 €</td></tr>
-                <tr><td>09.11.2026</td><td>Payroll</td><td>November payroll</td><td>P-0815</td><td class="zahl ausgang">− 2.800,00 €</td></tr>
-                <tr><td>08.11.2026</td><td>Payroll</td><td>November payroll</td><td>P-0934</td><td class="zahl ausgang">− 2.400,00 €</td></tr>
-                <tr><td>08.11.2026</td><td>Tax payment</td><td>Income tax</td><td>S-0100</td><td class="zahl ausgang">− 1.300,00 €</td></tr>
-                <tr><td>07.11.2026</td><td>Transfer</td><td>Office rent</td><td>U-3820</td><td class="zahl ausgang">− 1.450,00 €</td></tr>
-                <tr><td>06.11.2026</td><td>Incoming payment</td><td>Customer invoice R-300</td><td>U-2810</td><td class="zahl eingang">+ 3.750,00 €</td></tr>
-                <tr><td>05.11.2026</td><td>Transfer</td><td>Software licence</td><td>U-2052</td><td class="zahl ausgang">− 285,00 €</td></tr>
-                <tr><td>04.11.2026</td><td>Transfer</td><td>Materials purchase</td><td>U-2110</td><td class="zahl ausgang">− 960,00 €</td></tr>
-                <tr><td>03.11.2026</td><td>Incoming payment</td><td>Customer invoice R-298</td><td>U-2795</td><td class="zahl eingang">+ 2.100,00 €</td></tr>
-                <tr><td>02.11.2026</td><td>Transfer</td><td>Operating costs</td><td>U-3771</td><td class="zahl ausgang">− 425,00 €</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="hinweis">The Excel file contains these ten sample transactions. In the finished application, data will come from the database.</p>
+          <p class="hinweis">Transactions for the business account will be shown here.</p>
         </div>
       </section>
+
       <section class="inhaltsabschnitt" id="profil">
         <div class="abschnitt-seite">
           <span class="abschnitt-nummer">05 / Business</span>
@@ -153,13 +151,13 @@
         </div>
         <div class="abschnitt-inhalt">
           <dl class="angabenliste">
-            <div class="einzelangabe"><dt>Business</dt><dd>Musterfirma GmbH (sample)</dd></div>
-            <div class="einzelangabe"><dt>Business ID</dt><dd>U-1001</dd></div>
-            <div class="einzelangabe"><dt>Account ID</dt><dd>K-0002</dd></div>
+            <div class="einzelangabe"><dt>Business</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Business ID</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Account ID</dt><dd>—</dd></div>
             <div class="einzelangabe"><dt>Register</dt><dd>Commercial register</dd></div>
           </dl>
         </div>
       </section>
-</main>
+    </main>
   </body>
 </html>
