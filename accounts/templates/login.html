@@ -1,153 +1,153 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
-      Sign in | Account Register
+      Anmeldung | Kontenregister
     </title>
     <link rel="stylesheet" href="{% static 'css/login.css' %}">
   </head>
   <body>
     <header class="seitenkopf">
       <div class="kopf-inhalt">
-        <a href="{% url 'login' %}" class="marke" aria-label="Account Register – Sign in">
+        <a href="{% url 'login' %}" class="marke" aria-label="Kontenregister – Anmeldung">
           <span class="markenzeichen">KR</span>
-          <span class="markenname">Account Register<small>Rethinking government</small></span>
+          <span class="markenname">Kontenregister<small>Den Staat neu denken</small></span>
         </a>
-        <span class="rollenbezeichnung">Sign in</span>
+        <span class="rollenbezeichnung">Anmelden</span>
       </div>
     </header>
     <main class="anmeldeseite">
       <div class="einleitung">
-        <p class="kleine-ueberschrift">Digital Account Register</p>
-        <h1>Welcome to the Account Register.</h1>
-        <p class="einleitungstext-lang">Choose the area you would like to sign in to.</p>
+        <p class="kleine-ueberschrift">Digitales Kontenregister</p>
+        <h1>Willkommen beim Kontenregister.</h1>
+        <p class="einleitungstext-lang">Wählen Sie den Bereich aus, in dem Sie sich anmelden möchten.</p>
         
       </div>
-      <section class="anmeldekasten" aria-label="Sign in">
-        <h2>Choose an account type</h2>
-        <p class="kasten-einleitung">Choose your user type and enter your sign-in details.</p>
+      <section class="anmeldekasten" aria-label="Anmeldung">
+        <h2>Kontotyp auswählen</h2>
+        <p class="kasten-einleitung">Wählen Sie Ihren Benutzertyp und geben Sie Ihre Anmeldedaten ein.</p>
         <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-person" checked>
         <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-unternehmen">
         <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-staat">
         <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-verwaltung">
-        <div class="rollenauswahl" aria-label="Choose a user type">
-          <label for="rolle-person">Individual</label>
-          <label for="rolle-unternehmen">Business</label>
-          <label for="rolle-staat">Government agency</label>
-          <label for="rolle-verwaltung">Administration</label>
+        <div class="rollenauswahl" aria-label="Benutzertyp auswählen">
+          <label for="rolle-person">Privatperson</label>
+          <label for="rolle-unternehmen">Unternehmen</label>
+          <label for="rolle-staat">Staat</label>
+          <label for="rolle-verwaltung">Administrator</label>
         </div>
         <div class="anmeldeformulare">
           <section class="anmeldeformular" id="anmeldung-person" aria-labelledby="titel-person">
-            <h3 id="titel-person">Sign in as an individual</h3>
+            <h3 id="titel-person">Als Privatperson anmelden</h3>
             <form method="post" action="#" autocomplete="on">
               <div class="eingabefeld">
-                <label for="personen-kennung">Personal ID</label>
+                <label for="personen-kennung">Personen-ID</label>
                 <input id="personen-kennung" name="personenId" type="text" placeholder="z. B. P-0815" autocomplete="username" required>
               </div>
               <div class="eingabefeld">
-                <label for="personen-passwort">Password</label>
-                <input id="personen-passwort" name="passwort" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <label for="personen-passwort">Passwort</label>
+                <input id="personen-passwort" name="passwort" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
               </div>
-              <button class="schaltflaeche" type="button" disabled>Sign in</button>
+              <button class="schaltflaeche" type="button" disabled>Anmelden</button>
             </form>
             <div class="vorschaubereich">
-              <p>Preview without signing in:</p>
-              <a class="vorschaulink" href="{% url 'person' %}">Open individual account</a>
+              <p>Vorschau ohne Anmeldung:</p>
+              <a class="vorschaulink" href="{% url 'person' %}">Privatkonto öffnen</a>
             </div>
           </section>
           <section class="anmeldeformular" id="anmeldung-unternehmen" aria-labelledby="titel-unternehmen">
-            <h3 id="titel-unternehmen">Sign in as a business</h3>
+            <h3 id="titel-unternehmen">Als Unternehmen anmelden</h3>
             <form method="post" action="#" autocomplete="on">
               <div class="eingabefeld">
-                <label for="unternehmens-kennung">Business ID</label>
+                <label for="unternehmens-kennung">Unternehmens-ID</label>
                 <input id="unternehmens-kennung" name="unternehmenId" type="text" placeholder="z. B. U-2030" autocomplete="username" required>
               </div>
               <div class="eingabefeld">
-                <label for="unternehmen-passwort">Password</label>
-                <input id="unternehmen-passwort" name="passwort" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <label for="unternehmen-passwort">Passwort</label>
+                <input id="unternehmen-passwort" name="passwort" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
               </div>
-              <button class="schaltflaeche" type="button" disabled>Sign in</button>
+              <button class="schaltflaeche" type="button" disabled>Anmelden</button>
             </form>
             <div class="vorschaubereich">
-              <p>Preview without signing in:</p>
-              <a class="vorschaulink" href="{% url 'unternehmen' %}">Open business account</a>
+              <p>Vorschau ohne Anmeldung:</p>
+              <a class="vorschaulink" href="{% url 'unternehmen' %}">Unternehmenskonto öffnen</a>
             </div>
           </section>
           <section class="anmeldeformular" id="anmeldung-staat" aria-labelledby="titel-staat">
-            <h3 id="titel-staat">Sign in as a government agency</h3>
+            <h3 id="titel-staat">Als Staat anmelden</h3>
             <form method="post" action="#" autocomplete="on">
               <div class="eingabefeld">
-                <label for="institutions-kennung">Agency ID</label>
+                <label for="institutions-kennung">Staats-ID</label>
                 <input id="institutions-kennung" name="institutionsId" type="text" placeholder="z. B. S-1001" autocomplete="username" required>
               </div>
               <div class="eingabefeld">
-                <label for="staat-passwort">Password</label>
-                <input id="staat-passwort" name="passwort" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <label for="staat-passwort">Passwort</label>
+                <input id="staat-passwort" name="passwort" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
               </div>
-              <button class="schaltflaeche" type="button" disabled>Sign in</button>
+              <button class="schaltflaeche" type="button" disabled>Anmelden</button>
             </form>
             <details class="passwortbereich">
-              <summary>Change password</summary>
+              <summary>Passwort ändern</summary>
               <form method="post" action="#" autocomplete="off">
                 <div class="eingabefeld">
-                  <label for="staat-altes-passwort">Current password</label>
+                  <label for="staat-altes-passwort">Aktuelles Passwort</label>
                   <input id="staat-altes-passwort" type="password" autocomplete="current-password">
                 </div>
                 <div class="eingabefeld">
-                  <label for="staat-neues-passwort">New password</label>
+                  <label for="staat-neues-passwort">Neues Passwort</label>
                   <input id="staat-neues-passwort" type="password" autocomplete="new-password">
                 </div>
                 <div class="eingabefeld">
-                  <label for="staat-neues-passwort-wiederholen">Confirm new password</label>
+                  <label for="staat-neues-passwort-wiederholen">Neues Passwort bestätigen</label>
                   <input id="staat-neues-passwort-wiederholen" type="password" autocomplete="new-password">
                 </div>
-                <button class="schaltflaeche" type="button" disabled>Save password</button>
-                <p class="klein">This feature will be connected to the backend later.</p>
+                <button class="schaltflaeche" type="button" disabled>Passwort speichern</button>
+                <p class="klein">Diese Funktion wird später mit dem Backend verbunden.</p>
               </form>
             </details>
             <div class="vorschaubereich">
-              <p>Preview without signing in:</p>
-              <a class="vorschaulink" href="{% url 'staat' %}">Open agency account</a>
+              <p>Vorschau ohne Anmeldung:</p>
+              <a class="vorschaulink" href="{% url 'staat' %}">Staatskonto öffnen</a>
             </div>
           </section>
           <section class="anmeldeformular" id="anmeldung-verwaltung" aria-labelledby="titel-verwaltung">
-            <h3 id="titel-verwaltung">Sign in as an administrator</h3>
+            <h3 id="titel-verwaltung">Als Administrator anmelden</h3>
             <form method="post" action="#" autocomplete="on">
               <div class="eingabefeld">
-                <label for="verwaltungs-kennung">Administrator ID</label>
+                <label for="verwaltungs-kennung">Administrator-ID</label>
                 <input id="verwaltungs-kennung" name="adminId" type="text" placeholder="z. B. A-1001" autocomplete="username" required>
               </div>
               <div class="eingabefeld">
-                <label for="verwaltungs-passwort">Password</label>
-                <input id="verwaltungs-passwort" name="passwort" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <label for="verwaltungs-passwort">Passwort</label>
+                <input id="verwaltungs-passwort" name="passwort" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
               </div>
-              <button class="schaltflaeche" type="button" disabled>Sign in</button>
+              <button class="schaltflaeche" type="button" disabled>Anmelden</button>
             </form>
             <details class="passwortbereich">
-              <summary>Change password</summary>
+              <summary>Passwort ändern</summary>
               <form method="post" action="#" autocomplete="off">
                 <div class="eingabefeld">
-                  <label for="verwaltung-altes-passwort">Current password</label>
+                  <label for="verwaltung-altes-passwort">Aktuelles Passwort</label>
                   <input id="verwaltung-altes-passwort" type="password" autocomplete="current-password">
                 </div>
                 <div class="eingabefeld">
-                  <label for="verwaltung-neues-passwort">New password</label>
+                  <label for="verwaltung-neues-passwort">Neues Passwort</label>
                   <input id="verwaltung-neues-passwort" type="password" autocomplete="new-password">
                 </div>
                 <div class="eingabefeld">
-                  <label for="verwaltung-neues-passwort-wiederholen">Confirm new password</label>
+                  <label for="verwaltung-neues-passwort-wiederholen">Neues Passwort bestätigen</label>
                   <input id="verwaltung-neues-passwort-wiederholen" type="password" autocomplete="new-password">
                 </div>
-                <button class="schaltflaeche" type="button" disabled>Save password</button>
-                <p class="klein">This feature will be connected to the backend later.</p>
+                <button class="schaltflaeche" type="button" disabled>Passwort speichern</button>
+                <p class="klein">Diese Funktion wird später mit dem Backend verbunden.</p>
               </form>
             </details>
             <div class="vorschaubereich">
-              <p>Preview without signing in:</p>
-              <a class="vorschaulink" href="{% url 'verwaltung' %}">Open administration</a>
+              <p>Vorschau ohne Anmeldung:</p>
+              <a class="vorschaulink" href="{% url 'verwaltung' %}">Verwaltung öffnen</a>
             </div>
           </section>
         </div>

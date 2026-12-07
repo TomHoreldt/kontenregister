@@ -1,91 +1,91 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
-      Administration | Account Register
+      Verwaltung | Kontenregister
     </title>
     <link rel="stylesheet" href="{% static 'css/admin.css' %}">
   </head>
   <body>
     <header class="seitenkopf">
       <div class="kopf-inhalt">
-        <a href="#uebersicht" class="marke" aria-label="Back to overview">
+        <a href="#uebersicht" class="marke" aria-label="Zur Übersicht">
           <span class="markenzeichen">KR</span>
-          <span class="markenname">Account Register<small>Rethinking government</small></span>
+          <span class="markenname">Kontenregister<small>Den Staat neu denken</small></span>
         </a>
-        <span class="rollenbezeichnung">Administration</span>
-        <a href="{% url 'login' %}" class="abmelden">Sign out</a>
+        <span class="rollenbezeichnung">Verwaltung</span>
+        <a href="{% url 'login' %}" class="abmelden">Abmelden</a>
       </div>
     </header>
     <main class="seiteninhalt">
       <section class="willkommen" id="uebersicht">
         <div class="willkommen-text">
-          <p class="kleine-ueberschrift">Admin area · Home</p>
+          <p class="kleine-ueberschrift">Verwaltung · Übersicht</p>
           <h1>Administration</h1>
-          <p class="einleitungstext">Manage accounts, permissions, and system settings.</p>
+          <p class="einleitungstext">Konten, Berechtigungen und Systemeinstellungen verwalten.</p>
         </div>
         <div class="kontostand-bereich">
-          <p class="kontostand-titel">System overview</p>
+          <p class="kontostand-titel">Systemübersicht</p>
           <div class="kontostand-betrag">
             1.248
           </div>
-          <div class="kontostand-zusatz"><b>Total accounts</b></div>
+          <div class="kontostand-zusatz"><b>Konten insgesamt</b></div>
           <div class="verwaltungszahlen">
             <div>
               <b>12</b>
-              <span>Suspended accounts</span>
+              <span>Gesperrte Konten</span>
             </div>
             <div>
               <b>8.532</b>
-              <span>Transactions</span>
+              <span>Transaktionen</span>
             </div>
           </div>
         </div>
       </section>
       <section class="inhaltsabschnitt" id="konten">
         <div class="abschnitt-seite">
-          <span class="abschnitt-nummer">01 / Administration</span>
-          <h2>Account management</h2>
-          <p>Account overview for authorized administrators.</p>
+          <span class="abschnitt-nummer">01 / Verwaltung</span>
+          <h2>Kontenverwaltung</h2>
+          <p>Kontoübersicht für berechtigte Administratoren.</p>
         </div>
         <div class="abschnitt-inhalt">
           <div class="tabelle-bereich">
             <table>
               <thead>
-                <tr><th>Account ID</th><th>Account type</th><th>Owner ID</th><th>Status</th></tr>
+                <tr><th>Konto-ID</th><th>Kontotyp</th><th>Inhaber-ID</th><th>Status</th></tr>
               </thead>
               <tbody>
-                <tr><td>K-0001</td><td>Individual</td><td>P-0815</td><td>Active</td></tr>
-                <tr><td>K-0002</td><td>Business</td><td>U-1001</td><td>Active</td></tr>
-                <tr><td>K-0003</td><td>Government</td><td>S-1001</td><td>Active</td></tr>
-                <tr><td>K-0042</td><td>Individual</td><td>P-1174</td><td>Suspended</td></tr>
-                <tr><td>K-0088</td><td>Business</td><td>U-2240</td><td>Active</td></tr>
+                <tr><td>K-0001</td><td>Privatperson</td><td>P-0815</td><td>Aktiv</td></tr>
+                <tr><td>K-0002</td><td>Unternehmen</td><td>U-1001</td><td>Aktiv</td></tr>
+                <tr><td>K-0003</td><td>Staat</td><td>S-1001</td><td>Aktiv</td></tr>
+                <tr><td>K-0042</td><td>Privatperson</td><td>P-1174</td><td>Gesperrt</td></tr>
+                <tr><td>K-0088</td><td>Unternehmen</td><td>U-2240</td><td>Aktiv</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="hinweis">Account suspensions and changes will later be authorized and logged through the backend.</p>
+          <p class="hinweis">Kontosperrungen und Änderungen werden später über das Backend autorisiert und protokolliert.</p>
         </div>
       </section>
       <section class="inhaltsabschnitt" id="rechte">
         <div class="abschnitt-seite">
-          <span class="abschnitt-nummer">02 / Administration</span>
-          <h2>Users and permissions</h2>
-          <p>Manage roles and permitted actions.</p>
+          <span class="abschnitt-nummer">02 / Verwaltung</span>
+          <h2>Benutzer und Berechtigungen</h2>
+          <p>Rollen und zulässige Aktionen verwalten.</p>
         </div>
         <div class="abschnitt-inhalt">
           <div class="tabelle-bereich">
             <table>
               <thead>
-                <tr><th>User role</th><th>Access</th></tr>
+                <tr><th>Benutzerrolle</th><th>Zugriff</th></tr>
               </thead>
               <tbody>
-                <tr><td>Individual</td><td>Own account, transfers, statements</td></tr>
-                <tr><td>Business</td><td>Own account, payroll, transfers</td></tr>
-                <tr><td>Government agency</td><td>Own account, taxes, government payments</td></tr>
-                <tr><td>Administration</td><td>Accounts, permissions, settings, reports</td></tr>
+                <tr><td>Privatperson</td><td>Eigenes Konto, Überweisungen, Kontoauszüge</td></tr>
+                <tr><td>Unternehmen</td><td>Eigenes Konto, Gehaltszahlungen, Überweisungen</td></tr>
+                <tr><td>Staat</td><td>Eigenes Konto, Steuern, staatliche Zahlungen</td></tr>
+                <tr><td>Verwaltung</td><td>Konten, Berechtigungen, Einstellungen, Berichte</td></tr>
               </tbody>
             </table>
           </div>
@@ -93,57 +93,57 @@
       </section>
       <section class="inhaltsabschnitt" id="einstellungen">
         <div class="abschnitt-seite">
-          <span class="abschnitt-nummer">03 / Administration</span>
-          <h2>Tax rates and settings</h2>
-          <p>Central parameters for payment and tax processing.</p>
+          <span class="abschnitt-nummer">03 / Verwaltung</span>
+          <h2>Steuersätze und Einstellungen</h2>
+          <p>Zentrale Parameter für Zahlungs- und Steuerverarbeitung.</p>
         </div>
         <div class="abschnitt-inhalt">
           <form>
             <div class="formular-raster">
               <div class="eingabefeld">
-                <label for="verwaltung-feld-1">Model income tax (%)</label>
+                <label for="verwaltung-feld-1">Modell-Einkommensteuer (%)</label>
                 <input id="verwaltung-feld-1" placeholder="20" type="number">
               </div>
               <div class="eingabefeld">
-                <label for="verwaltung-feld-2">Model value-added tax (%)</label>
+                <label for="verwaltung-feld-2">Modell-Mehrwertsteuer (%)</label>
                 <input id="verwaltung-feld-2" placeholder="19" type="number">
               </div>
               <div class="eingabefeld">
-                <label for="verwaltung-feld-3">Model corporate tax (%)</label>
+                <label for="verwaltung-feld-3">Modell-Körperschaftsteuer (%)</label>
                 <input id="verwaltung-feld-3" placeholder="15" type="number">
               </div>
               <div class="eingabefeld">
-                <label for="verwaltung-feld-4">Allow overdrafts</label>
+                <label for="verwaltung-feld-4">Überziehungen zulassen</label>
                 <select disabled id="verwaltung-feld-4">
-                  <option>No</option>
+                  <option>Nein</option>
                 </select>
               </div>
             </div>
             <div class="aktionen">
-              <button class="schaltflaeche" disabled type="button">Submit (coming soon)</button>
-              <span class="klein">Not connected to the backend yet.</span>
+              <button class="schaltflaeche" disabled type="button">Absenden (demnächst verfügbar)</button>
+              <span class="klein">Noch nicht mit dem Backend verbunden.</span>
             </div>
           </form>
-          <p class="hinweis">Sample values — no settings have been saved yet. Future changes will apply system-wide.</p>
+          <p class="hinweis">Beispielwerte — es wurden noch keine Einstellungen gespeichert. Künftige Änderungen gelten im gesamten System.</p>
         </div>
       </section>
       <section class="inhaltsabschnitt" id="protokolle">
         <div class="abschnitt-seite">
-          <span class="abschnitt-nummer">04 / Administration</span>
-          <h2>Audit log</h2>
-          <p>Sample of logged actions.</p>
+          <span class="abschnitt-nummer">04 / Verwaltung</span>
+          <h2>Prüfprotokoll</h2>
+          <p>Beispiele protokollierter Aktionen.</p>
         </div>
         <div class="abschnitt-inhalt">
           <div class="tabelle-bereich">
             <table>
               <thead>
-                <tr><th>Timestamp</th><th>Action</th><th>Area</th><th>Status</th></tr>
+                <tr><th>Zeitstempel</th><th>Aktion</th><th>Bereich</th><th>Status</th></tr>
               </thead>
               <tbody>
-                <tr><td>25.11.2026, 09:20</td><td>Account created</td><td>Accounts</td><td>Successful</td></tr>
-                <tr><td>25.11.2026, 09:15</td><td>Tax rate viewed</td><td>Settings</td><td>Successful</td></tr>
-                <tr><td>24.11.2026, 16:02</td><td>Transaction rejected</td><td>Payments</td><td>Rejected</td></tr>
-                <tr><td>24.11.2026, 15:40</td><td>Account suspended</td><td>Accounts</td><td>Successful</td></tr>
+                <tr><td>25.11.2026, 09:20</td><td>Konto erstellt</td><td>Konten</td><td>Erfolgreich</td></tr>
+                <tr><td>25.11.2026, 09:15</td><td>Steuersatz aufgerufen</td><td>Einstellungen</td><td>Erfolgreich</td></tr>
+                <tr><td>24.11.2026, 16:02</td><td>Transaktion abgelehnt</td><td>Zahlungen</td><td>Abgelehnt</td></tr>
+                <tr><td>24.11.2026, 15:40</td><td>Konto gesperrt</td><td>Konten</td><td>Erfolgreich</td></tr>
               </tbody>
             </table>
           </div>
@@ -151,35 +151,35 @@
       </section>
       <section class="inhaltsabschnitt" id="berichte">
         <div class="abschnitt-seite">
-          <span class="abschnitt-nummer">05 / Administration</span>
-          <h2>Analytics and reports</h2>
-          <p>Sample overview of the entire system.</p>
+          <span class="abschnitt-nummer">05 / Verwaltung</span>
+          <h2>Auswertungen und Berichte</h2>
+          <p>Beispielübersicht des gesamten Systems.</p>
         </div>
         <div class="abschnitt-inhalt">
           <ul class="zeilenliste">
-            <li><span>Active accounts</span><strong>1.236</strong></li>
-            <li><span>Suspended accounts</span><strong>12</strong></li>
-            <li><span>Processed transactions</span><strong>8.532</strong></li>
-            <li><span>Tax types in model</span><strong>3</strong></li>
+            <li><span>Aktive Konten</span><strong>1.236</strong></li>
+            <li><span>Gesperrte Konten</span><strong>12</strong></li>
+            <li><span>Verarbeitete Transaktionen</span><strong>8.532</strong></li>
+            <li><span>Steuerarten im Modell</span><strong>3</strong></li>
           </ul>
           <div class="aktionen">
-            <a class="schaltflaeche zweitrangig" download="Admin_Beispielbericht.xlsx" href="Admin_Beispielbericht.xlsx">Download sample Excel report</a>
+            <a class="schaltflaeche zweitrangig" download="Admin_Beispielbericht.xlsx" href="Admin_Beispielbericht.xlsx">Excel-Beispielbericht herunterladen</a>
           </div>
-          <p class="hinweis">The sample file is ready to use; real reports will later be generated server-side with openpyxl.</p>
+          <p class="hinweis">Die Beispieldatei kann direkt verwendet werden; echte Berichte werden später serverseitig mit openpyxl erstellt.</p>
         </div>
       </section>
       <section class="inhaltsabschnitt" id="profil">
         <div class="abschnitt-seite">
-          <span class="abschnitt-nummer">06 / Administration</span>
-          <h2>Administrator profile</h2>
-          <p>Administrator account details.</p>
+          <span class="abschnitt-nummer">06 / Verwaltung</span>
+          <h2>Administratorprofil</h2>
+          <p>Angaben zum Administratorkonto.</p>
         </div>
         <div class="abschnitt-inhalt">
           <dl class="angabenliste">
-            <div class="einzelangabe"><dt>User</dt><dd>Administrator (sample)</dd></div>
+            <div class="einzelangabe"><dt>Benutzer</dt><dd>Administrator (Beispiel)</dd></div>
             <div class="einzelangabe"><dt>Rolle</dt><dd>ADMIN</dd></div>
-            <div class="einzelangabe"><dt>Access level</dt><dd>System administration</dd></div>
-            <div class="einzelangabe"><dt>Password change</dt><dd>On the sign-in page</dd></div>
+            <div class="einzelangabe"><dt>Zugriffsstufe</dt><dd>Systemverwaltung</dd></div>
+            <div class="einzelangabe"><dt>Passwortänderung</dt><dd>Auf der Anmeldeseite</dd></div>
           </dl>
         </div>
       </section>
