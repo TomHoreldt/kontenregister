@@ -17,7 +17,10 @@
           <span class="markenname">Kontenregister<small>Den Staat neu denken</small></span>
         </a>
         <span class="rollenbezeichnung">Privatperson</span>
-        <a href="{% url 'login' %}" class="abmelden">Abmelden</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="abmelden">Abmelden</button>
+        </form>
       </div>
     </header>
     <nav class="zweite-navigation" aria-label="Abschnittsnavigation">

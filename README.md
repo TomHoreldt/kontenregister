@@ -3,6 +3,18 @@
 **Projekt:** Neugestaltung eines minimalen Staates 
 **Team:** Kontenregister
 
+## Anmeldung Bürger und Unternehmen
+
+Die Login-Daten stehen als Liste in `accounts/data/bürger.json` bzw. `accounts/data/unternehmen.json`. Jeder Eintrag braucht eine `personenId` oder `unternehmenId` sowie `passwort`, zum Beispiel:
+
+```json
+[
+  {"personenId": "P-0815", "passwort": "beispiel"}
+]
+```
+
+In `unternehmen.json` heißt das ID-Feld `unternehmenId`. Die Passwörter werden direkt mit dem JSON-Wert verglichen und liegen deshalb im Klartext vor. Das ist nur für den Prototyp geeignet, nicht für echte Konten.
+
 ---
 
 ## 1. Projektziel und Scope

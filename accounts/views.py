@@ -1,33 +1,104 @@
-from django.shortcuts import render
 import json
 from pathlib import Path
+
+from django.conf import settings
+from django.shortcuts import redirect, render
+
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 
-bürger = Path(__file__).resolve().parent / "bürger.json"
-staat = Path(__file__).resolve().parent / "staat_konto.json"
-transaktionen = Path(__file__).resolve().parent / "transaktionen.json"
-unternehmen = Path(__file__).resolve().parent / "unternehmen.json"
+data_path = Path(__file__).resolve().parent / "data"
+bürger = data_path / "bürger.json"
+staat = data_path / "staat_konto.json"
+transaktionen = data_path / "transaktionen.json"
+unternehmen = data_path / "unternehmen.json"
+
+
+LOGIN_COOKIE = "kontenregister_login"
+LOGIN_COOKIE_SALT = "kontenregister.login"
+LOGIN_COOKIE_MAX_AGE = 8 * 60 * 60
 
 
 def login(request):
-    return render(request, 'login.html')
+    if request.method != "POST":
+        return render(request, "login.html", {"selected_role": ""})
+
+    role = request.POST.get("account_type", "")
+    if role == "citizen":
+        data_file, id_field, destination = bürger, "personenId", "person"
+    elif role == "business":
+        data_file, id_field, destination = unternehmen, "unternehmenId", "unternehmen"
+    else:
+        return render(request, "login.html", {
+            "error": "Anmeldedaten oder Kontotyp sind nicht korrekt.",
+            "selected_role": role,
+        })
+
+    username = request.POST.get("username", "").strip()
+    password = request.POST.get("password", "")
+    with open(data_file, "r", encoding="utf-8") as file:
+        accounts = json.load(file)
+
+    valid_login = any(
+        account.get(id_field) == username and account.get("passwort") == password
+        for account in accounts
+    )
+    if valid_login:
+        response = redirect(destination)
+        response.set_signed_cookie(
+            LOGIN_COOKIE,
+            f"{role}:{username}",
+            salt=LOGIN_COOKIE_SALT,
+            max_age=LOGIN_COOKIE_MAX_AGE,
+            httponly=True,
+            secure=not settings.DEBUG,
+            samesite="Lax",
+        )
+        return response
+
+    return render(request, "login.html", {
+        "error": "Anmeldedaten oder Kontotyp sind nicht korrekt.",
+        "selected_role": role,
+    })
+
+
+def login_required(request, role):
+    account = request.get_signed_cookie(
+        LOGIN_COOKIE,
+        default="",
+        salt=LOGIN_COOKIE_SALT,
+        max_age=LOGIN_COOKIE_MAX_AGE,
+    )
+    return account.startswith(f"{role}:")
+
 
 def person(request):
+    if not login_required(request, "citizen"):
+        return redirect("login")
     return render(request, 'person.html')
 
+
 def unternehmen(request):
+    if not login_required(request, "business"):
+        return redirect("login")
     return render(request, 'unternehmen.html')
+
 
 def staat(request):
     return render(request, 'staat.html')
 
+
 def verwaltung(request):
     return render(request, 'admin.html')
 
+
 def logout(request):
-    return render(request, 'logout.html')
+    if request.method != "POST":
+        return redirect("login")
+    response = redirect("login")
+    response.delete_cookie(LOGIN_COOKIE, samesite="Lax")
+    return response
 
 
 

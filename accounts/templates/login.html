@@ -29,8 +29,9 @@
       <section class="anmeldekasten" aria-label="Anmeldung">
         <h2>Kontotyp auswählen</h2>
         <p class="kasten-einleitung">Wählen Sie Ihren Benutzertyp und geben Sie Ihre Anmeldedaten ein.</p>
-        <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-person" checked>
-        <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-unternehmen">
+        {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+        <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-person" {% if selected_role == 'citizen' or not selected_role %}checked{% endif %}>
+        <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-unternehmen" {% if selected_role == 'business' %}checked{% endif %}>
         <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-staat">
         <input class="rollenauswahl-eingabe" type="radio" name="anmeldebereich" id="rolle-verwaltung">
         <div class="rollenauswahl" aria-label="Benutzertyp auswählen">
@@ -42,39 +43,35 @@
         <div class="anmeldeformulare">
           <section class="anmeldeformular" id="anmeldung-person" aria-labelledby="titel-person">
             <h3 id="titel-person">Als Privatperson anmelden</h3>
-            <form method="post" action="#" autocomplete="on">
+            <form method="post" action="{% url 'login' %}" autocomplete="on">
+              {% csrf_token %}
+              <input type="hidden" name="account_type" value="citizen">
               <div class="eingabefeld">
                 <label for="personen-kennung">Personen-ID</label>
-                <input id="personen-kennung" name="personenId" type="text" placeholder="z. B. P-0815" autocomplete="username" required>
+                <input id="personen-kennung" name="username" type="text" placeholder="z. B. P-0815" autocomplete="username" required>
               </div>
               <div class="eingabefeld">
                 <label for="personen-passwort">Passwort</label>
-                <input id="personen-passwort" name="passwort" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
+                <input id="personen-passwort" name="password" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
               </div>
-              <button class="schaltflaeche" type="button" disabled>Anmelden</button>
+              <button class="schaltflaeche" type="submit">Anmelden</button>
             </form>
-            <div class="vorschaubereich">
-              <p>Vorschau ohne Anmeldung:</p>
-              <a class="vorschaulink" href="{% url 'person' %}">Privatkonto öffnen</a>
-            </div>
           </section>
           <section class="anmeldeformular" id="anmeldung-unternehmen" aria-labelledby="titel-unternehmen">
             <h3 id="titel-unternehmen">Als Unternehmen anmelden</h3>
-            <form method="post" action="#" autocomplete="on">
+            <form method="post" action="{% url 'login' %}" autocomplete="on">
+              {% csrf_token %}
+              <input type="hidden" name="account_type" value="business">
               <div class="eingabefeld">
                 <label for="unternehmens-kennung">Unternehmens-ID</label>
-                <input id="unternehmens-kennung" name="unternehmenId" type="text" placeholder="z. B. U-2030" autocomplete="username" required>
+                <input id="unternehmens-kennung" name="username" type="text" placeholder="z. B. U-2030" autocomplete="username" required>
               </div>
               <div class="eingabefeld">
                 <label for="unternehmen-passwort">Passwort</label>
-                <input id="unternehmen-passwort" name="passwort" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
+                <input id="unternehmen-passwort" name="password" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
               </div>
-              <button class="schaltflaeche" type="button" disabled>Anmelden</button>
+              <button class="schaltflaeche" type="submit">Anmelden</button>
             </form>
-            <div class="vorschaubereich">
-              <p>Vorschau ohne Anmeldung:</p>
-              <a class="vorschaulink" href="{% url 'unternehmen' %}">Unternehmenskonto öffnen</a>
-            </div>
           </section>
           <section class="anmeldeformular" id="anmeldung-staat" aria-labelledby="titel-staat">
             <h3 id="titel-staat">Als Staat anmelden</h3>
