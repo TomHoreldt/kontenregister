@@ -85,8 +85,26 @@ def unternehmen(request):
     return render(request, 'unternehmen.html')
 
 
-def staat(request):
-    return render(request, 'staat.html')
+def _konto_aus_json(konto_id):
+    with open(staat, "r", encoding="utf-8") as file:
+        konten = json.load(file)
+
+    return next(konto for konto in konten if konto["konto_id"] == konto_id)
+
+
+def personenregister(request):
+    konto = _konto_aus_json("S-01")
+    return render(request, "personenregister.html", {"konto": konto})
+
+
+def gewerberegister(request):
+    konto = _konto_aus_json("S-02")
+    return render(request, "gewerberegister.html", {"konto": konto})
+
+
+def infrastrukturregister(request):
+    konto = _konto_aus_json("S-03")
+    return render(request, "infrastrukturregister.html", {"konto": konto})
 
 
 def verwaltung(request):

@@ -1,4 +1,14 @@
-{
-    "konto_id": "S-01",
-    "kontostand": 1000000
-}
+[
+    {
+        "konto_id": "S-01",
+        "kontostand": 1000000
+    },
+    {
+        "konto_id": "S-02",
+        "kontostand": 0
+    },
+    {
+        "konto_id": "S-03",
+        "kontostand": 0
+    }
+]

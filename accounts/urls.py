@@ -9,7 +9,11 @@ urlpatterns = [
 
     path("unternehmen/", views.unternehmen, name="unternehmen"),
 
-    path("staat/", views.staat, name="staat"),
+    path("personenregister/", views.personenregister, name="personenregister"),
+
+    path("gewerberegister/", views.gewerberegister, name="gewerberegister"),
+
+    path("infrastrukturregister/", views.infrastrukturregister, name="infrastrukturregister"),
 
     path("verwaltung/", views.verwaltung, name="verwaltung"),
 

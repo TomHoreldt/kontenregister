@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>
-      Staat | Kontenregister
+      Personenregister | Kontenregister
     </title>
     <link rel="stylesheet" href="{% static 'css/staat.css' %}">
   </head>
@@ -16,63 +16,56 @@
           <span class="markenzeichen">KR</span>
           <span class="markenname">Kontenregister<small>Den Staat neu denken</small></span>
         </a>
-        <span class="rollenbezeichnung">Staat</span>
+        <span class="rollenbezeichnung">Personenregister</span>
         <a href="{% url 'login' %}" class="abmelden">Abmelden</a>
       </div>
     </header>
     <main class="seiteninhalt">
       <section class="willkommen" id="uebersicht">
         <div class="willkommen-text">
-          <p class="kleine-ueberschrift">Staat · Übersicht</p>
-          <h1>Staatsfinanzen</h1>
-          <p class="einleitungstext">Steuereinnahmen, staatliche Zahlungen und das Staatskonto.</p>
+          <p class="kleine-ueberschrift">Personenregister · Übersicht</p>
+          <h1>Personenregister</h1>
+          <p class="einleitungstext">Einnahmequellen und zuständige Register im Überblick.</p>
         </div>
         <div class="kontostand-bereich">
-          <p class="kontostand-titel">Staatskonto</p>
+          <p class="kontostand-titel">Kontostand</p>
           <div class="kontostand-betrag">
-            —
+            {{ konto.kontostand }} €
           </div>
-          <div class="kontostand-zusatz"><span><b>—</b> · Steuereinnahmen</span><span><b>—</b> · Staatsausgaben</span></div>
+          <div class="kontostand-zusatz"><span><b>{{ konto.konto_id }}</b> · Konto-ID</span><span><b>€</b> · Währung</span></div>
         </div>
       </section>
       <section class="inhaltsabschnitt" id="konto">
         <div class="abschnitt-seite">
-          <span class="abschnitt-nummer">01 / Staat</span>
-          <h2>Staatskonto</h2>
-          <p>Ein Konto für den Staat.</p>
+          <span class="abschnitt-nummer">01 / Personenregister</span>
+          <h2>Registerkonto</h2>
+          <p>Konto und aktueller Kontostand.</p>
         </div>
         <div class="abschnitt-inhalt">
           <dl class="angabenliste">
-            <div class="einzelangabe"><dt>Kontoname</dt><dd>—</dd></div>
-            <div class="einzelangabe"><dt>Konto-ID</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Kontoname</dt><dd>Personenregister</dd></div>
+            <div class="einzelangabe"><dt>Konto-ID</dt><dd>{{ konto.konto_id }}</dd></div>
+            <div class="einzelangabe"><dt>Kontostand</dt><dd>{{ konto.kontostand }} €</dd></div>
             <div class="einzelangabe"><dt>Status</dt><dd>—</dd></div>
-            <div class="einzelangabe"><dt>Währung</dt><dd>—</dd></div>
+            <div class="einzelangabe"><dt>Währung</dt><dd>€</dd></div>
           </dl>
         </div>
       </section>
       <section class="inhaltsabschnitt" id="steuern">
         <div class="abschnitt-seite">
-          <span class="abschnitt-nummer">02 / Staat</span>
-          <h2>Steuereinnahmen</h2>
-          <p>Einnahmen nach Steuerart.</p>
+          <span class="abschnitt-nummer">02 / Personenregister</span>
+          <h2>Einnahmequellen</h2>
+          <p>Einnahmen des Personenregisters.</p>
         </div>
         <div class="abschnitt-inhalt">
           <div class="infospalten">
             <div class="infokasten">
               <h3>Einkommensteuer</h3>
-              <p>—</p>
+              <p>— €</p>
             </div>
             <div class="infokasten">
-              <h3>Mehrwertsteuer</h3>
-              <p>—</p>
-            </div>
-            <div class="infokasten">
-              <h3>Körperschaftsteuer</h3>
-              <p>—</p>
-            </div>
-            <div class="infokasten">
-              <h3>Gesamteinnahmen</h3>
-              <p>—</p>
+              <h3>Erbschaft</h3>
+              <p>— €</p>
             </div>
           </div>
         </div>
@@ -92,7 +85,7 @@
               </div>
               <div class="eingabefeld">
                 <label for="staat-feld-2">Betrag (€)</label>
-                <input id="staat-feld-2" placeholder="Betrag eingeben" type="number">
+                <input id="staat-feld-2" placeholder="Betrag in € eingeben" type="number">
               </div>
               <div class="eingabefeld ganze-breite">
                 <label for="staat-feld-3">Verwendungszweck / Projekt</label>
@@ -121,7 +114,7 @@
               </div>
               <div class="eingabefeld">
                 <label for="staat-feld-5">Bruttogehalt (€)</label>
-                <input id="staat-feld-5" placeholder="Bruttogehalt eingeben" type="number">
+                <input id="staat-feld-5" placeholder="Bruttogehalt in € eingeben" type="number">
               </div>
               <div class="eingabefeld ganze-breite">
                 <label for="staat-feld-6">Beschreibung</label>
@@ -149,7 +142,7 @@
           <div class="tabelle-bereich">
             <table>
               <thead>
-                <tr><th>Datum</th><th>Typ</th><th>Beschreibung</th><th>Gegenkonto</th><th class="zahl">Betrag</th></tr>
+                <tr><th>Datum</th><th>Typ</th><th>Beschreibung</th><th>Gegenkonto</th><th class="zahl">Betrag (€)</th></tr>
               </thead>
               <tbody>
                 
@@ -167,9 +160,9 @@
         </div>
         <div class="abschnitt-inhalt">
           <ul class="zeilenliste">
-            <li><span>Steuereinnahmen</span><strong>—</strong></li>
-            <li><span>Staatsausgaben</span><strong>—</strong></li>
-            <li><span>Monatssaldo</span><strong>—</strong></li>
+            <li><span>Steuereinnahmen</span><strong>— €</strong></li>
+            <li><span>Staatsausgaben</span><strong>— €</strong></li>
+            <li><span>Monatssaldo</span><strong>— €</strong></li>
           </ul>
         </div>
       </section>
