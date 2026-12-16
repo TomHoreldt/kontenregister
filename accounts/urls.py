@@ -21,4 +21,6 @@ urlpatterns = [
 
     path('receive/', views.receive_data, name='receive-data'),
 
+    path("finanzausgleich/", views.register_finanzausgleich, name="finanzausgleich"),
+
 ]

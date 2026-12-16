@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from datetime import datetime
 
 from django.conf import settings
 from django.shortcuts import redirect, render
@@ -13,6 +14,7 @@ bürger = data_path / "bürger.json"
 staat = data_path / "staat_konto.json"
 transaktionen = data_path / "transaktionen.json"
 unternehmen = data_path / "unternehmen.json"
+finanzausgleich = data_path / "finanzausgleichprotokoll.json"
 
 
 LOGIN_COOKIE = "kontenregister_login"
@@ -92,19 +94,117 @@ def _konto_aus_json(konto_id):
     return next(konto for konto in konten if konto["konto_id"] == konto_id)
 
 
+
+def _ausgleiche_fuer_register(konto_id):
+
+    with open(finanzausgleich, "r", encoding="utf-8") as file:
+        protokoll = json.load(file)
+
+    ausgleiche = []
+
+    for ausgleich in protokoll:
+
+        if konto_id == ausgleich["empfaenger"]:
+            ausgleiche.append({
+                "id": ausgleich["id"],
+                "datum": ausgleich["datum"],
+                "gegenkonto": ausgleich["zahlendes_register"],
+                "betrag": ausgleich["betrag"],
+                "art": "Erhalten"
+            })
+
+        elif konto_id == ausgleich["zahlendes_register"]:
+            ausgleiche.append({
+                "id": ausgleich["id"],
+                "datum": ausgleich["datum"],
+                "gegenkonto": ausgleich["empfaenger"],
+                "betrag": ausgleich["betrag"],
+                "art": "Gezahlt"
+            })
+
+    return ausgleiche
+
+
+def register_finanzausgleich(konto_id):
+
+    with open(staat, "r", encoding="utf-8") as f:
+        konten = json.load(f)
+
+    with open(finanzausgleich, "r", encoding="utf-8") as f:
+        protokoll = json.load(f)
+
+    ziel = None
+
+    for konto in konten:
+        if konto["konto_id"] == konto_id:
+            ziel = konto
+            break
+
+    if ziel is None or ziel["kontostand"] >= 0:
+        return
+
+    fehlbetrag = ziel["kontostand"] * -1
+
+    for konto in konten:
+
+        if konto["konto_id"] != konto_id and konto["kontostand"] > 0:
+
+            betrag = min(konto["kontostand"], fehlbetrag)
+
+            konto["kontostand"] = konto["kontostand"] - betrag
+            ziel["kontostand"] = ziel["kontostand"] + betrag
+            fehlbetrag = fehlbetrag - betrag
+
+            nummer = len(protokoll) + 1
+
+            protokoll.append({
+                "id": f"FA-{nummer:04d}",
+                "datum": datetime.now().isoformat(),
+                "empfaenger": konto_id,
+                "zahlendes_register": konto["konto_id"],
+                "betrag": betrag
+            })
+
+            if fehlbetrag == 0:
+                break
+
+    with open(staat, "w", encoding="utf-8") as f:
+        json.dump(konten, f, indent=4)
+
+    with open(finanzausgleich, "w", encoding="utf-8") as f:
+        json.dump(protokoll, f, indent=4)
+
 def personenregister(request):
+    register_finanzausgleich("S-01")
+    ausgleiche = _ausgleiche_fuer_register("S-01")
     konto = _konto_aus_json("S-01")
-    return render(request, "personenregister.html", {"konto": konto})
+
+    return render(request, "personenregister.html", {
+        "konto": konto,
+        "ausgleiche": ausgleiche,
+    })
 
 
 def gewerberegister(request):
+    register_finanzausgleich("S-02")
+    ausgleiche = _ausgleiche_fuer_register("S-02")
     konto = _konto_aus_json("S-02")
-    return render(request, "gewerberegister.html", {"konto": konto})
+
+    return render(request, "gewerberegister.html", {
+        "konto": konto,
+        "ausgleiche": ausgleiche,
+    })
 
 
 def infrastrukturregister(request):
+    register_finanzausgleich("S-03")
+    ausgleiche = _ausgleiche_fuer_register("S-03")
     konto = _konto_aus_json("S-03")
-    return render(request, "infrastrukturregister.html", {"konto": konto})
+
+    return render(request, "infrastrukturregister.html", {
+        "konto": konto,
+        "ausgleiche": ausgleiche,
+    })
 
 
 def verwaltung(request):
@@ -242,6 +342,7 @@ def receive_data(request):
                 ensure_ascii=False
             )
 
+
         return Response({
             "success": True,
             "message": "JSON-Datei erfolgreich aktualisiert"
@@ -252,3 +353,12 @@ def receive_data(request):
             "success": False,
             "error": str(error)
         }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+
+
+
+
+
+
+

@@ -166,6 +166,39 @@
           </ul>
         </div>
       </section>
+      <section class="inhaltsabschnitt" id="registerfinanzausgleich">
+        <div class="abschnitt-seite">
+          <span class="abschnitt-nummer">07 / Personenregister</span>
+          <h2>Registerfinanzausgleich</h2>
+          <p>Ausgleichszahlungen und Transaktionen des Personenregisters.</p>
+        </div>
+        <div class="abschnitt-inhalt">
+          <div class="tabellen-werkzeuge">
+            <span class="klein">Transaktionen des Registerfinanzausgleichs</span>
+            <span class="tag">Transaktionsübersicht</span>
+          </div>
+          <div class="tabelle-bereich">
+            <table>
+              <thead>
+                <tr><th>Ausgleich-ID</th><th>Datum</th><th>Gegenkonto</th><th class="zahl">Betrag (€)</th></tr>
+              </thead>
+              <tbody>
+                {% for ausgleich in ausgleiche %}
+                  <tr>
+                    <td>{{ ausgleich.id }}</td>
+                    <td>{{ ausgleich.datum }}</td>
+                    <td>{{ ausgleich.gegenkonto }}</td>
+                    <td class="zahl">{{ ausgleich.betrag }} €</td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="4">Noch keine Ausgleichszahlungen.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="hinweis">Transaktionen des Registerfinanzausgleichs werden hier angezeigt.</p>
+        </div>
+      </section>
 </main>
   </body>
 </html>

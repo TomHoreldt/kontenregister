@@ -1,7 +1,7 @@
 [
     {
         "konto_id": "S-01",
-        "kontostand": 1000000
+        "kontostand": 999000
     },
     {
         "konto_id": "S-02",
@@ -9,6 +9,6 @@
     },
     {
         "konto_id": "S-03",
-        "kontostand": 0
+        "kontostand": -230000
     }
 ]
