@@ -358,7 +358,114 @@ def receive_data(request):
 
 
 
+# Automatische Erstellung eines Personenkontos
+
+@api_view(["POST"])
+def personenkonto_erstellen(request):
+
+    daten = request.data
+
+    if "personenId" not in daten:
+        return Response({
+            "status": "Personen-ID fehlt"
+        }, status=400)
+
+    personen_id = daten["personenId"]
+
+    if type(personen_id) != str or personen_id == "":
+        return Response({
+            "status": "Ungültige Personen-ID"
+        }, status=400)
+
+    # Vorhandene Konten einlesen und überprüfen
+
+    with open(data_path / "bürger.json", "r", encoding="utf-8") as datei:
+        personenkonten = json.load(datei)
+
+    for konto in personenkonten:
+        if konto["personenId"] == personen_id:
+            return Response({
+                "status": "Konto bereits vorhanden",
+                "personenId": personen_id,
+                "konto_id": konto["konto_id"]
+            }, status=200)
+
+    # Neues Personenkonto erstellen
+
+    konto_id = "KP-" + personen_id
+
+    neues_konto = {
+        "personenId": personen_id,
+        "konto_id": konto_id,
+        "kontostand": 0.00
+    }
+
+    personenkonten.append(neues_konto)
+
+    # Personenkonto speichern
+
+    with open(data_path / "bürger.json", "w", encoding="utf-8") as datei:
+        json.dump(personenkonten, datei, indent=4)
+
+    return Response({
+        "status": "Konto erfolgreich erstellt",
+        "personenId": personen_id,
+        "konto_id": konto_id
+    }, status=201)
 
 
 
+# Automatische Erstellung eines Unternehmenskontos
 
+@api_view(["POST"])
+def unternehmenskonto_erstellen(request):
+
+    daten = request.data
+
+    if "unternehmenId" not in daten:
+        return Response({
+            "status": "Unternehmens-ID fehlt"
+        }, status=400)
+
+    unternehmens_id = daten["unternehmenId"]
+
+    if type(unternehmens_id) != str or unternehmens_id == "":
+        return Response({
+            "status": "Ungültige Unternehmens-ID"
+        }, status=400)
+
+    # Vorhandene Konten einlesen und überprüfen
+
+    with open(data_path / "unternehmen.json", "r", encoding="utf-8") as datei:
+        unternehmenskonten = json.load(datei)
+
+    for konto in unternehmenskonten:
+        if konto["unternehmenId"] == unternehmens_id:
+            return Response({
+                "status": "Konto bereits vorhanden",
+                "unternehmenId": unternehmens_id,
+                "konto_id": konto["konto_id"]
+            }, status=200)
+
+    # Neues Unternehmenskonto erstellen
+
+    konto_id = "KU-" + unternehmens_id
+
+    neues_konto = {
+        "unternehmenId": unternehmens_id,
+        "konto_id": konto_id,
+        "kontostand": 0.00
+    }
+
+    unternehmenskonten.append(neues_konto)
+
+    # Unternehmenskonto speichern
+
+    with open(data_path / "unternehmen.json", "w", encoding="utf-8") as datei:
+        json.dump(unternehmenskonten, datei, indent=4)
+
+    return Response({
+        "status": "Konto erfolgreich erstellt",
+        "unternehmenId": unternehmens_id,
+        "konto_id": konto_id
+    }, status=201)
