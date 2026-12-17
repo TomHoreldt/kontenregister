@@ -469,7 +469,7 @@ def personenkonto_erstellen(request):
 
 # Übertragung des Restguthabens an den Staat
 
-hauptstaatskonto_id = "?????"
+hauptstaatskonto_id = "S-01"
 
 
 def restguthaben_uebertragen(konto_id, kontostand):
