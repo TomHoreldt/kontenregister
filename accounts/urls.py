@@ -23,7 +23,11 @@ urlpatterns = [
 
     path("finanzausgleich/", views.register_finanzausgleich, name="finanzausgleich"),
 
+    path("api/unternehmen/erstellen/", views.unternehmenskonto_erstellen, name="unternehmenskonto_erstellen"),
+
     path("api/person/erstellen/", views.personenkonto_erstellen, name="personenkonto_erstellen"),
 
-    path("api/unternehmen/erstellen/", views.unternehmenskonto_erstellen, name="unternehmenskonto_erstellen"),
+    path("api/unternehmen/aufloesen/", views.unternehmenskonto_aufloesen, name="unternehmenskonto_aufloesen"),
+
+    path("api/person/aufloesen/", views.personenkonto_aufloesen, name="personenkonto_aufloesen"),
 ]
