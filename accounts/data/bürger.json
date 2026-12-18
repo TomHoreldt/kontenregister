@@ -1,1 +1,7 @@
-[]
+[
+    {
+        "personenId": "P-1001",
+        "konto_id": "KP-P-1001",
+        "kontostand": 0.0
+    }
+]

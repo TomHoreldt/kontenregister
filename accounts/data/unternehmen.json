@@ -1,1 +1,7 @@
-[]
+[
+    {
+        "unternehmenId": "U-1001",
+        "konto_id": "KU-U-1001",
+        "kontostand": 0.0
+    }
+]

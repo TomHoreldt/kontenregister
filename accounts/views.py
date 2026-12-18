@@ -359,54 +359,75 @@ def receive_data(request):
 
 
 
+
+import json
+from django.http import JsonResponse
+
+
 # Automatische Erstellung eines Unternehmenskontos
 
-@api_view(["POST"])
 def unternehmenskonto_erstellen(request):
 
-    daten = request.data
+    # Überprüfen, ob eine POST-Anfrage vorliegt
+    if request.method != "POST":
+        return JsonResponse({
+            "status": "Nur POST erlaubt"
+        }, status=405)
 
-    if "unternehmenId" not in daten:
-        return Response({
+    # Empfangene JSON-Daten in ein Dictionary umwandeln
+    try:
+        daten = json.loads(request.body)
+    except ValueError:
+        return JsonResponse({
+            "status": "Ungültige JSON-Daten"
+        }, status=400)
+
+    # Überprüfen, ob eine Unternehmens-ID übermittelt wurde
+    if type(daten) != dict or "unternehmenId" not in daten:
+        return JsonResponse({
             "status": "Unternehmens-ID fehlt"
         }, status=400)
 
     unternehmens_id = daten["unternehmenId"]
 
+    # Überprüfen, ob die Unternehmens-ID gültig ist
     if type(unternehmens_id) != str or unternehmens_id == "":
-        return Response({
+        return JsonResponse({
             "status": "Ungültige Unternehmens-ID"
         }, status=400)
 
-    # Vorhandene Konten einlesen und überprüfen
-
+    # Vorhandene Unternehmenskonten einlesen
     with open(data_path / "unternehmen.json", "r", encoding="utf-8") as datei:
-        unternehmenskonten = json.load(datei)
+        unternehmenskonten = json.loads(datei.read())
 
+    # Überprüfen, ob bereits ein Konto existiert
     for konto in unternehmenskonten:
         if konto["unternehmenId"] == unternehmens_id:
-            return Response({
+            return JsonResponse({
                 "status": "Konto bereits vorhanden",
                 "unternehmenId": unternehmens_id,
                 "konto_id": konto["konto_id"]
             }, status=200)
 
-    # Neues Unternehmenskonto erstellen
-
+    # Neue Konto-ID erstellen
     konto_id = "KU-" + unternehmens_id
 
+    # Neues Unternehmenskonto als Dictionary erstellen
     neues_konto = {
         "unternehmenId": unternehmens_id,
         "konto_id": konto_id,
         "kontostand": 0.00
     }
 
+    # Neues Konto zur Liste hinzufügen
     unternehmenskonten.append(neues_konto)
 
+    # Aktualisierte Liste in der JSON-Datei speichern
     with open(data_path / "unternehmen.json", "w", encoding="utf-8") as datei:
-        json.dump(unternehmenskonten, datei, indent=4)
+        datei.write(json.dumps(unternehmenskonten, indent=4))
 
-    return Response({
+    # Bestätigung an das Gewerberegister zurückgeben
+    return JsonResponse({
         "status": "Konto erfolgreich erstellt",
         "unternehmenId": unternehmens_id,
         "konto_id": konto_id
@@ -415,52 +436,68 @@ def unternehmenskonto_erstellen(request):
 
 # Automatische Erstellung eines Personenkontos
 
-@api_view(["POST"])
 def personenkonto_erstellen(request):
 
-    daten = request.data
+    # Überprüfen, ob eine POST-Anfrage vorliegt
+    if request.method != "POST":
+        return JsonResponse({
+            "status": "Nur POST erlaubt"
+        }, status=405)
 
-    if "personenId" not in daten:
-        return Response({
+    # Empfangene JSON-Daten in ein Dictionary umwandeln
+    try:
+        daten = json.loads(request.body)
+    except ValueError:
+        return JsonResponse({
+            "status": "Ungültige JSON-Daten"
+        }, status=400)
+
+    # Überprüfen, ob eine Personen-ID übermittelt wurde
+    if type(daten) != dict or "personenId" not in daten:
+        return JsonResponse({
             "status": "Personen-ID fehlt"
         }, status=400)
 
     personen_id = daten["personenId"]
 
+    # Überprüfen, ob die Personen-ID gültig ist
     if type(personen_id) != str or personen_id == "":
-        return Response({
+        return JsonResponse({
             "status": "Ungültige Personen-ID"
         }, status=400)
 
-    # Vorhandene Konten einlesen und überprüfen
-
+    # Vorhandene Personenkonten einlesen
     with open(data_path / "bürger.json", "r", encoding="utf-8") as datei:
-        personenkonten = json.load(datei)
+        personenkonten = json.loads(datei.read())
 
+    # Überprüfen, ob bereits ein Konto existiert
     for konto in personenkonten:
         if konto["personenId"] == personen_id:
-            return Response({
+            return JsonResponse({
                 "status": "Konto bereits vorhanden",
                 "personenId": personen_id,
                 "konto_id": konto["konto_id"]
             }, status=200)
 
-    # Neues Personenkonto erstellen
-
+    # Neue Konto-ID erstellen
     konto_id = "KP-" + personen_id
 
+    # Neues Personenkonto als Dictionary erstellen
     neues_konto = {
         "personenId": personen_id,
         "konto_id": konto_id,
         "kontostand": 0.00
     }
 
+    # Neues Konto zur Liste hinzufügen
     personenkonten.append(neues_konto)
 
+    # Aktualisierte Liste in der JSON-Datei speichern
     with open(data_path / "bürger.json", "w", encoding="utf-8") as datei:
-        json.dump(personenkonten, datei, indent=4)
+        datei.write(json.dumps(personenkonten, indent=4))
 
-    return Response({
+    # Bestätigung an das Personenregister zurückgeben
+    return JsonResponse({
         "status": "Konto erfolgreich erstellt",
         "personenId": personen_id,
         "konto_id": konto_id
@@ -474,25 +511,33 @@ hauptstaatskonto_id = "S-01"
 
 def restguthaben_uebertragen(konto_id, kontostand):
 
+    # Überprüfen, ob ein Hauptstaatskonto festgelegt wurde
     if hauptstaatskonto_id == "":
         return False
 
+    # Vorhandene Staatskonten einlesen
     with open(data_path / "staat_konto.json", "r", encoding="utf-8") as datei:
-        staatskonten = json.load(datei)
+        staatskonten = json.loads(datei.read())
 
+    # Hauptstaatskonto suchen
     for staatskonto in staatskonten:
+
         if staatskonto["konto_id"] == hauptstaatskonto_id:
 
+            # Vorhandene Transaktionen einlesen
             with open(data_path / "transaktionen.json", "r", encoding="utf-8") as datei:
                 inhalt = datei.read()
 
+            # Bei einer leeren Datei eine neue Liste erstellen
             if inhalt.strip() == "":
                 buchungen = []
             else:
                 buchungen = json.loads(inhalt)
 
+            # Restguthaben dem Staatskonto hinzufügen
             staatskonto["kontostand"] += kontostand
 
+            # Neue Transaktion erstellen
             transaktion = {
                 "vonKonto": konto_id,
                 "nachKonto": hauptstaatskonto_id,
@@ -500,108 +545,173 @@ def restguthaben_uebertragen(konto_id, kontostand):
                 "verwendungszweck": "Kontoaufloesung"
             }
 
+            # Transaktion zur Liste hinzufügen
             buchungen.append(transaktion)
 
+            # Aktualisierte Staatskonten speichern
             with open(data_path / "staat_konto.json", "w", encoding="utf-8") as datei:
-                json.dump(staatskonten, datei, indent=4)
+                datei.write(json.dumps(staatskonten, indent=4))
 
+            # Aktualisierte Transaktionen speichern
             with open(data_path / "transaktionen.json", "w", encoding="utf-8") as datei:
-                json.dump(buchungen, datei, indent=4)
+                datei.write(json.dumps(buchungen, indent=4))
 
+            # Erfolgreiche Übertragung zurückmelden
             return True
 
+    # Hauptstaatskonto wurde nicht gefunden
     return False
 
 
-# Automatische Auflösung eines Unternehmenskontos
+# Auflösung eines Unternehmenskontos
 
-@api_view(["POST"])
 def unternehmenskonto_aufloesen(request):
 
-    daten = request.data
+    # Überprüfen, ob eine POST-Anfrage vorliegt
+    if request.method != "POST":
+        return JsonResponse({
+            "status": "Nur POST erlaubt"
+        }, status=405)
 
-    if "unternehmenId" not in daten:
-        return Response({
+    # Empfangene JSON-Daten umwandeln
+    try:
+        daten = json.loads(request.body)
+    except ValueError:
+        return JsonResponse({
+            "status": "Ungültige JSON-Daten"
+        }, status=400)
+
+    # Überprüfen, ob eine Unternehmens-ID übermittelt wurde
+    if type(daten) != dict or "unternehmenId" not in daten:
+        return JsonResponse({
             "status": "Unternehmens-ID fehlt"
         }, status=400)
 
     unternehmens_id = daten["unternehmenId"]
 
+    if type(unternehmens_id) != str or unternehmens_id == "":
+        return JsonResponse({
+            "status": "Ungültige Unternehmens-ID"
+        }, status=400)
+
+    # Vorhandene Unternehmenskonten einlesen
     with open(data_path / "unternehmen.json", "r", encoding="utf-8") as datei:
-        unternehmenskonten = json.load(datei)
+        unternehmenskonten = json.loads(datei.read())
 
-    # Unternehmenskonto suchen und auflösen
-
+    # Gesuchtes Unternehmenskonto finden
     for konto in unternehmenskonten:
+
         if konto["unternehmenId"] == unternehmens_id:
 
             konto_id = konto["konto_id"]
             kontostand = konto["kontostand"]
 
+            # Konto bei negativem Kontostand nicht auflösen
+            if kontostand < 0:
+                return JsonResponse({
+                    "status": "Konto weist einen negativen Kontostand auf"
+                }, status=400)
+
+            # Vorhandenes Restguthaben an den Staat übertragen
             if kontostand > 0:
+
                 if restguthaben_uebertragen(konto_id, kontostand) == False:
-                    return Response({
+                    return JsonResponse({
                         "status": "Restguthaben konnte nicht übertragen werden"
                     }, status=400)
 
+            # Unternehmenskonto aus der Liste entfernen
             unternehmenskonten.remove(konto)
 
+            # Aktualisierte Liste speichern
             with open(data_path / "unternehmen.json", "w", encoding="utf-8") as datei:
-                json.dump(unternehmenskonten, datei, indent=4)
+                datei.write(json.dumps(unternehmenskonten, indent=4))
 
-            return Response({
+            # Erfolgreiche Kontoauflösung zurückmelden
+            return JsonResponse({
                 "status": "Unternehmenskonto erfolgreich aufgelöst",
                 "unternehmenId": unternehmens_id,
                 "konto_id": konto_id
             }, status=200)
 
-    return Response({
+    # Gesuchtes Unternehmenskonto wurde nicht gefunden
+    return JsonResponse({
         "status": "Unternehmenskonto nicht gefunden"
     }, status=404)
 
 
 # Automatische Auflösung eines Personenkontos
 
-@api_view(["POST"])
 def personenkonto_aufloesen(request):
 
-    daten = request.data
+    # Überprüfen, ob eine POST-Anfrage vorliegt
+    if request.method != "POST":
+        return JsonResponse({
+            "status": "Nur POST erlaubt"
+        }, status=405)
 
-    if "personenId" not in daten:
-        return Response({
+    # Empfangene JSON-Daten umwandeln
+    try:
+        daten = json.loads(request.body)
+    except ValueError:
+        return JsonResponse({
+            "status": "Ungültige JSON-Daten"
+        }, status=400)
+
+    # Überprüfen, ob eine Personen-ID übermittelt wurde
+    if type(daten) != dict or "personenId" not in daten:
+        return JsonResponse({
             "status": "Personen-ID fehlt"
         }, status=400)
 
     personen_id = daten["personenId"]
 
+    if type(personen_id) != str or personen_id == "":
+        return JsonResponse({
+            "status": "Ungültige Personen-ID"
+        }, status=400)
+
+    # Vorhandene Personenkonten einlesen
     with open(data_path / "bürger.json", "r", encoding="utf-8") as datei:
-        personenkonten = json.load(datei)
+        personenkonten = json.loads(datei.read())
 
-    # Personenkonto suchen und auflösen
-
+    # Gesuchtes Personenkonto finden
     for konto in personenkonten:
+
         if konto["personenId"] == personen_id:
 
             konto_id = konto["konto_id"]
             kontostand = konto["kontostand"]
 
+            # Konto bei negativem Kontostand nicht auflösen
+            if kontostand < 0:
+                return JsonResponse({
+                    "status": "Konto weist einen negativen Kontostand auf"
+                }, status=400)
+
+            # Vorhandenes Restguthaben an den Staat übertragen
             if kontostand > 0:
+
                 if restguthaben_uebertragen(konto_id, kontostand) == False:
-                    return Response({
+                    return JsonResponse({
                         "status": "Restguthaben konnte nicht übertragen werden"
                     }, status=400)
 
+            # Personenkonto aus der Liste entfernen
             personenkonten.remove(konto)
 
+            # Aktualisierte Liste speichern
             with open(data_path / "bürger.json", "w", encoding="utf-8") as datei:
-                json.dump(personenkonten, datei, indent=4)
+                datei.write(json.dumps(personenkonten, indent=4))
 
-            return Response({
+            # Erfolgreiche Kontoauflösung zurückmelden
+            return JsonResponse({
                 "status": "Personenkonto erfolgreich aufgelöst",
                 "personenId": personen_id,
                 "konto_id": konto_id
             }, status=200)
 
-    return Response({
+    # Gesuchtes Personenkonto wurde nicht gefunden
+    return JsonResponse({
         "status": "Personenkonto nicht gefunden"
     }, status=404)
